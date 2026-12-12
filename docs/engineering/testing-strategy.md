@@ -34,3 +34,15 @@ Para operações persistidas ou externas, valide atomicidade, idempotência, aud
 Terraform deve passar fmt -check, validate e plan com configuração aprovada. Apply, destroy e import não fazem parte da validação local desta fundação.
 
 Registre comando, resultado observado, cenários cobertos e limitações. Uma seção preenchida ou um workflow verde não prova a qualidade semântica dos testes.
+
+## Exemplo de evidência por cenário
+
+Exemplo ilustrativo com dados fictícios. Não é uma validação real: nenhum teste foi executado e os resultados abaixo servem apenas como modelo de formato.
+
+| Campo | Cenário 1 | Cenário 2 |
+| --- | --- | --- |
+| Cenário | Usuário da loja A tenta ler um pedido fictício da loja B | Ativação parcial de flag fictícia em duas lojas |
+| Resultado esperado | Acesso negado; nenhum dado da loja B é retornado | Operação multi-loja mantém estado consistente |
+| Resultado observado | Resposta de acesso negado, sem dados da loja B | Não observado |
+| Status | Aprovado | Não executado |
+| Motivo quando não executado | Não se aplica | Ambiente não produtivo indisponível no momento do exemplo |
