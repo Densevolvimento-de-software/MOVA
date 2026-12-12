@@ -19,3 +19,8 @@ Web e API terão dependências, builds, testes e deploys independentes. A comuni
 Nenhum framework, runtime, versão ou destino de deploy foi aprovado nesta etapa. Não há serviços locais ou recursos de infraestrutura provisionados por este scaffold. Configurações executáveis serão adicionadas quando houver decisões e aplicações concretas.
 
 Merge, deploy e release são etapas distintas. Integrar código não disponibiliza automaticamente uma funcionalidade aos usuários.
+
+## Guias de engenharia
+
+- [Política de desenvolvimento](docs/engineering/development-policy.md): fluxo de trabalho, revisão e entrega.
+- [Estratégia de testes](docs/engineering/testing-strategy.md): níveis de teste e evidências esperadas.
