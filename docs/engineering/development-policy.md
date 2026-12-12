@@ -20,6 +20,14 @@ Use branches temporárias por demanda e Conventional Commits em inglês. Não mu
 
 Consulte ADRs e regras de negócio antes de alterar comportamento. Se requisito, regra crítica, stack ou destino não estiver definido, mantenha-o pendente e peça esclarecimento. Evite dependências e abstrações sem necessidade concreta.
 
+## Integração em dev
+
+`dev` é a branch de integração. PRs de branches temporárias da tarefa têm `dev` como destino.
+
+- Se `dev` não existir, aguarde o mantenedor prepará-la. Nunca use `main` como alternativa nem mescle nela.
+- A promoção de `dev` para `main` é decisão do mantenedor.
+- Integrar em `dev` não substitui revisão e evidências, nem torna merge, deploy e release a mesma etapa.
+
 ## Segurança e entrega
 
 O legado em produção permanece separado deste repositório. Merge, deploy e release são etapas distintas; merge não disponibiliza funcionalidade automaticamente. Nunca altere controles de segurança ou isolamento multi-tenant para facilitar testes ou ativação.
