@@ -6,6 +6,23 @@ Toda mudança parte de uma issue com intenção, escopo, critérios de aceitaç�
 
 Cada incremento deve produzir um resultado observável, mesmo sem disponibilização ao usuário. Código escrito, isoladamente, não conclui um incremento.
 
+## Do Backlog para o To Do
+
+Atribuir uma issue define apenas o responsável. A atribuição, isoladamente, não tira a tarefa do Backlog nem autoriza o início do trabalho.
+
+Para trabalho do Jarvis, a label `ready-for-agent` é a última etapa da triagem. Ela só é aplicada quando todas as condições abaixo estão atendidas:
+
+- a issue foi triada;
+- a issue está atribuída;
+- o escopo e os critérios de aceite são verificáveis;
+- o risco, o impacto e a quebra de compatibilidade são, no máximo, médios.
+
+Se houver dúvida pendente, a issue permanece em `needs-info` e não é liberada. A label `ready-for-human` não libera o Jarvis.
+
+Esta seção não cria nova aprovação nem altera as exigências desta política, como escopo, critérios de aceite e cenários verificáveis. Também não altera código, templates, labels, permissões, workflows ou gatilhos.
+
+Para validar, revise este trecho e confira os três cenários: atribuição sem liberação, `ready-for-agent` aplicada por último e dúvida pendente em `needs-info`, sem liberação por `ready-for-human`. A validação não dispara automação.
+
 ## Lotes e revisão
 
 - Cada PR tem uma intenção principal, vínculo com issue e escopo delimitado.
