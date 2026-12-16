@@ -1,6 +1,8 @@
 import { pathToFileURL } from "node:url";
 
-const MAX_CHANGED_LINES = 300;
+const REVIEW_GUIDE_LINES = 300;
+const FILES_PER_PAGE = 100;
+const MAX_FILES_REPORTED_BY_API = 3000;
 const REQUIRED_SECTIONS = [
   "Issue vinculada",
   "Objetivo",
@@ -28,7 +30,6 @@ const ERROR_MESSAGES = {
   missing_issue: "A seção Issue vinculada precisa conter Closes #<número>.",
   invalid_risk: "Risco deve ser LOW, MEDIUM, HIGH ou CRITICAL.",
   diff_stats_missing: "Não foi possível obter as estatísticas do diff da PR.",
-  diff_limit: "Diff acima de 300 linhas somando adições e remoções.",
 };
 
 function cleanMarkdown(value) {
@@ -127,11 +128,61 @@ export function validatePullRequestDescription({ body, additions, deletions }) {
   if (!Number.isSafeInteger(additions) || additions < 0
     || !Number.isSafeInteger(deletions) || deletions < 0) {
     errors.push("diff_stats_missing");
-  } else if (additions + deletions > MAX_CHANGED_LINES) {
-    errors.push("diff_limit");
   }
 
   return [...new Set(errors)];
+}
+
+const isLineCount = (value) => Number.isSafeInteger(value) && value >= 0;
+const isDocumentation = (filename) => /\.(?:md|mdx|markdown|rst|adoc|asciidoc)$/iu.test(filename);
+
+export async function summarizePullRequestSize(pullRequest, fetchPage) {
+  const { changed_files: expected, additions, deletions } = pullRequest;
+  if (![expected, additions, deletions].every(isLineCount) || expected > MAX_FILES_REPORTED_BY_API) return null;
+
+  const totals = { documentation: 0, other: 0 };
+  const seen = new Set();
+  for (let offset = 0; offset < expected; offset += FILES_PER_PAGE) {
+    const files = await fetchPage(offset / FILES_PER_PAGE + 1, FILES_PER_PAGE);
+    if (!Array.isArray(files) || files.length !== Math.min(FILES_PER_PAGE, expected - offset)) return null;
+
+    for (const file of files) {
+      if (typeof file?.filename !== "string" || seen.has(file.filename)
+        || ![file.additions, file.deletions].every(isLineCount)) return null;
+
+      seen.add(file.filename);
+      const docs = isDocumentation(file.filename)
+        && (file.status !== "renamed" || (typeof file.previous_filename === "string" && isDocumentation(file.previous_filename)));
+      totals[docs ? "documentation" : "other"] += file.additions + file.deletions;
+    }
+  }
+
+  return totals.documentation + totals.other === additions + deletions
+    ? { ...totals, reviewWarning: totals.other > REVIEW_GUIDE_LINES }
+    : null;
+}
+
+async function reportSize(pullRequest, url, headers) {
+  let totals;
+  try {
+    totals = await summarizePullRequestSize(pullRequest, async (page, perPage) => {
+      const filesUrl = new URL(url);
+      filesUrl.pathname += "/files";
+      filesUrl.search = new URLSearchParams({ page, per_page: perPage });
+      const response = await fetch(filesUrl, { headers });
+      return response.ok ? response.json() : null;
+    });
+  } catch {
+    totals = null;
+  }
+  if (!totals) {
+    process.stdout.write("::warning::Não foi possível separar as linhas por tipo de arquivo.\n");
+    return;
+  }
+  process.stdout.write(`::notice::Tamanho da PR (adições + remoções): ${totals.documentation} de documentação; ${totals.other} de código e outros arquivos.\n`);
+  if (totals.reviewWarning) {
+    process.stdout.write(`::warning::Mais de ${REVIEW_GUIDE_LINES} linhas fora da documentação. Avalie o esforço da revisão; este aviso não bloqueia a PR.\n`);
+  }
 }
 
 async function validateCurrentPullRequest() {
@@ -152,19 +203,19 @@ async function validateCurrentPullRequest() {
     throw new Error("A API do GitHub precisa usar HTTPS.");
   }
 
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-  });
+  const headers = {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  const response = await fetch(url, { headers });
 
   if (!response.ok) {
     throw new Error(`Não foi possível consultar a PR (HTTP ${response.status}).`);
   }
 
   const pullRequest = await response.json();
+  await reportSize(pullRequest, url, headers);
   const errors = validatePullRequestDescription({
     body: pullRequest.body,
     additions: pullRequest.additions,
@@ -179,7 +230,7 @@ async function validateCurrentPullRequest() {
     return;
   }
 
-  process.stdout.write("Política de descrição e tamanho da PR validada.\n");
+  process.stdout.write("Política de descrição da PR validada.\n");
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
