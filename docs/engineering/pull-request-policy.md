@@ -20,7 +20,7 @@ Use `Closes #<número>` quando a PR concluir uma issue. Não declare que um crit
 
 ## Escopo e tamanho
 
-Cada PR deve ter uma intenção principal e alterar no máximo 300 linhas, somando adições e remoções. O limite não tem exceções automáticas para arquivos gerados, lockfiles ou migrations. Não fragmente artificialmente: se o trabalho coeso exceder o limite, registre a impossibilidade e aguarde aprovação humana antes de mudar o plano.
+Cada PR deve ter uma intenção principal e escopo coeso. O CI informa separadamente as linhas adicionadas e removidas de documentação e de código/outros arquivos. Acima de 300 linhas de código/outros arquivos, o CI avisa sobre o esforço de revisão, mas não bloqueia a PR pelo tamanho; documentação não dispara esse aviso. Não fragmente artificialmente: quando isso facilitar a revisão, separe mudanças por intenção ou risco. As exigências de descrição, issue vinculada e risco continuam valendo.
 
 ## Validações e revisão
 
