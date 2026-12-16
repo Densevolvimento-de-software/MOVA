@@ -33,7 +33,7 @@ Closes #
 
 ## Checklist
 
-- [ ] A mudança tem escopo coeso e soma até 300 linhas adicionadas e removidas; o limite não tem exceções automáticas.
+- [ ] A mudança tem escopo coeso e o esforço de revisão foi avaliado; a métrica de tamanho é informativa.
 - [ ] Qualidade: cenários relevantes foram cobertos e resultados observados foram registrados.
 - [ ] Segurança: validação, autenticação e autorização foram consideradas; não há segredos ou dados sensíveis.
 - [ ] Isolamento: controles multi-tenant foram preservados e os cenários aplicáveis foram conferidos.

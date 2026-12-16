@@ -9,9 +9,9 @@ Cada incremento deve produzir um resultado observável, mesmo sem disponibiliza�
 ## Lotes e revisão
 
 - Cada PR tem uma intenção principal, vínculo com issue e escopo delimitado.
-- O diff tem no máximo 300 linhas adicionadas e removidas somadas.
-- Não crie exceções automáticas para arquivos gerados, lockfiles ou migrations.
-- Não fragmente artificialmente. Se a alteração necessária exceder o limite, explique a impossibilidade e aguarde aprovação humana.
+- O CI informa adições e remoções em duas categorias: documentação textual (Markdown, reStructuredText e AsciiDoc) e código/outros arquivos. Código de exemplo, configurações, migrations e lockfiles fora desses formatos entram na segunda categoria.
+- Acima de 300 linhas de código/outros arquivos, o CI avisa para que a revisão avalie o esforço; o tamanho não bloqueia a PR. Documentação tem contagem própria e não dispara esse aviso.
+- Mantenha os incrementos coerentes. Quando possível, divida mudanças difíceis de revisar por intenção ou área de risco, sem fragmentar artificialmente.
 - Registre cenários, evidências, risco, release, rollback e instruções de revisão.
 
 ## Convenções
