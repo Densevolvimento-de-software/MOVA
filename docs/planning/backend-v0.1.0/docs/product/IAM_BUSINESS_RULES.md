@@ -52,6 +52,8 @@ Leia primeiro o vocabulário e as precedências; depois, o grupo de regras afeta
 
 “Organização” foi usado na entrevista como sinônimo de Rede. Não se deve introduzir um nível adicional por causa desse termo. A hierarquia é **MOVA SaaS → Rede → Grupo → Loja**. CNPJ e organização fiscal não definem, por si sós, a fronteira do tenant.
 
+**Regra aprovada para um cliente com um Grupo e uma Loja:** o `admin_socio` é a autoridade máxima local e administra usuários e permissões dessa Loja. Isso não lhe atribui autoridade global, não altera os escopos de outras Redes e não exige um `admin_rede` para a administração local.
+
 ## 3. Precedências obrigatórias
 
 1. A autoridade é avaliada para a ação e para o escopo efetivo. Ter um papel em uma Loja não concede automaticamente o mesmo poder em outra.
@@ -252,7 +254,7 @@ Estas lacunas não invalidam o catálogo aprovado. Elas delimitam o que ainda n�
 | --- | --- | --- | --- |
 | IAM-OPEN01 | Personalização dos papéis existentes versus concessões individuais | O usuário pediu autonomia para ampliar permissões de papéis existentes; a SEC04 aprovou overrides individuais. Não está suficientemente fechado o alcance das alterações coletivas por papel, sua herança e seus efeitos sobre usuários já vinculados. Não reduzir silenciosamente a necessidade original a overrides individuais. | Antes de detalhar o gerenciamento de papéis e suas telas/API |
 | IAM-OPEN02 | Matriz inicial de capacidades | Existem papéis conhecidos (`admin_geral`, `admin_rede`, `admin_socio`, `aux_admin`, `vendedor`, `mecanico`, `motorista`), mas a matriz completa por ação, recurso e escopo não foi inventariada. Exemplos como aprovar venda, importar XML ou emitir NF-e não constituem um catálogo completo. | Antes de implementar cada capacidade e antes de migrar permissões |
-| IAM-OPEN03 | Primeira vinculação e cliente com uma única Loja | Q6 trata do primeiro acesso a outra Loja. Não define todos os fluxos de cadastro inicial, convite, bootstrap do primeiro administrador e operação de cliente com uma única Loja sem administrador de Rede operacional. A autoridade local previamente acordada deve ser preservada. | Antes do onboarding e do primeiro piloto IAM |
+| IAM-OPEN03 | Cadastro inicial e convite do primeiro administrador local | Definir como cadastrar o cliente, vincular e convidar o primeiro `admin_socio` quando não houver `admin_rede` operacional. A autoridade máxima local no caso de um Grupo e uma Loja já foi decidida; o processo de cadastro e convite é que está em aberto. Q6 continua a reger o primeiro acesso a outra Loja. | Antes do onboarding e do primeiro piloto IAM |
 | IAM-OPEN04 | Prova de troca de senha e recuperação sem acesso ao e-mail | SEC02 escolheu o provedor, mas isso não prova que todo procedimento exigido por Q50–Q61 está disponível no formato necessário. Login recente não comprova, sozinho, troca da credencial. É preciso validar o fluxo e a evidência aceita. | Antes de colocar suspensão/recuperação em produção |
 | IAM-OPEN05 | Contexto ativo entre abas e sessões | Definir o contrato e onde fica o contexto confiável que permite cumprir Q64–Q66. Não presumir se a troca em um dispositivo altera todas as outras sessões. | Ao concluir SEC05 e projetar o BFF/cliente |
 | IAM-OPEN06 | Autoridade global e contexto operacional | Q1 garante autoridade global; Q64–Q66 protegem escritas contextuais. A especificação das operações administrativas deve distinguir alvo explícito de uma exigência indevida de troca manual universal de Loja. | Nos casos de uso administrativos correspondentes |
