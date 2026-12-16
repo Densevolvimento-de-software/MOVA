@@ -24,7 +24,7 @@ Uma eventual evolução para ERP/CRM mais abrangente deve ser possível. Um CRM 
 | Parte das operações depende de aprovação, concorrência e permissões atuais | Regras aprovadas, Q32–Q42 e Q72–Q92 | Aplicar consistência e autorização no backend no momento da ação. |
 | Volume, latência, custo e limites atuais | Não medidos nesta edição | Não definir arquitetura distribuída ou metas numéricas a partir de suposições. |
 
-Fontes internas: conversa, handoff e questionário descritos em **SOURCES.md**. O estado atual do código, das issues e da infraestrutura não foi reconsultado para este PRD.
+Fontes internas: conversa, handoff e questionário descritos em [SOURCES.md](docs/governance/SOURCES.md). O estado atual do código, das issues e da infraestrutura não foi reconsultado para este PRD.
 
 ## 3. Objetivos e resultados esperados
 
@@ -69,7 +69,7 @@ O grupo reúne lojas. O CNPJ está associado à loja, mas não restringe sua par
 
 A, B e C são identificadores fictícios. Os cenários registram requisitos, não comprovam implementação nem autorizam migração. O CNPJ emissor de uma nota segue regra fiscal própria: a composição do grupo não determina o emissor e este documento não decide essa regra. Rastreabilidade: [issue #28](https://github.com/Densevolvimento-de-software/MOVA/issues/28) e [PR #29](https://github.com/Densevolvimento-de-software/MOVA/pull/29).
 
-O glossário técnico e a classificação dos dados estão na **arquitetura**. As regras normativas de identidade e acesso estão em **IAM_BUSINESS_RULES.md**.
+O glossário técnico e a classificação dos dados estão na [arquitetura](docs/architecture/ARCHITECTURE.md). As regras normativas de identidade e acesso estão em [IAM_BUSINESS_RULES.md](docs/product/IAM_BUSINESS_RULES.md).
 
 ## 6. Escopo por horizonte
 
@@ -152,7 +152,7 @@ O time inventaria leituras, escritas, autenticação, jobs, integrações e efei
 
 ## 10. Priorização e aceite de entrega
 
-Os milestones e seus critérios estão no **roadmap**. A fundação local pode avançar antes da infraestrutura completa, após autorização de implementação. A primeira funcionalidade de negócio depende do inventário e da avaliação de risco, não apenas da facilidade de codificação.
+Os milestones e seus critérios estão no [roadmap](docs/delivery/MIGRATION_ROADMAP.md). A fundação local pode avançar antes da infraestrutura completa, após autorização de implementação. A primeira funcionalidade de negócio depende do inventário e da avaliação de risco, não apenas da facilidade de codificação.
 
 Uma entrega funcional precisa demonstrar:
 
@@ -178,7 +178,7 @@ Documentação de teste não significa teste executado. Cobertura percentual iso
 
 Os riscos principais são perda de contexto/permissão durante migração; divergência entre a regra de negócio e a implementação; duplicidade de efeitos externos; falhas na recuperação de dados; custo operacional não medido; e complexidade prematura.
 
-O **registro de pendências** detalha os pontos, a evidência necessária e a etapa em que bloqueiam uma entrega. Em especial: SEC05, isolamento adicional no banco, edição coletiva de papéis, sincronização de contexto entre abas, migração de identidade, primeiro fluxo, SLOs e preparação de produção.
+O [registro de pendências](docs/governance/OPEN_DECISIONS.md) detalha os pontos, a evidência necessária e a etapa em que bloqueiam uma entrega. Em especial: SEC05, isolamento adicional no banco, edição coletiva de papéis, sincronização de contexto entre abas, migração de identidade, primeiro fluxo, SLOs e preparação de produção.
 
 ## 13. Manutenção deste PRD
 
