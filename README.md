@@ -8,6 +8,7 @@ ERP multi-tenant para redes, grupos e lojas. Este repositório inicia a constru�
 - [API](apps/api/README.md): backend como monólito modular.
 - [Terraform](infrastructure/terraform/README.md): ciclo de vida próprio para infraestrutura.
 - [Visão arquitetural](docs/architecture/overview.md): fronteiras e contratos.
+- [Documentação do MOVA V2](docs/planning/backend-v0.1.0/README.md): PRD, decisões técnicas e plano de migração.
 - [ADR 0001](docs/adr/0001-monorepo.md): decisão pelo monorepo convencional.
 
 ## Fronteiras
@@ -16,6 +17,6 @@ Web e API terão dependências, builds, testes e deploys independentes. A comuni
 
 ## Evolução
 
-Nenhum framework, runtime, versão ou destino de deploy foi aprovado nesta etapa. Não há serviços locais ou recursos de infraestrutura provisionados por este scaffold. Configurações executáveis serão adicionadas quando houver decisões e aplicações concretas.
+A [stack aprovada do backend](docs/planning/backend-v0.1.0/BACKEND_STACK.md) define Java, Spring Boot, Maven, PostgreSQL e Flyway. O repositório ainda contém a estrutura inicial: a API não está executável, e o destino de infraestrutura descrito na documentação não equivale a um ambiente provisionado ou validado.
 
 Merge, deploy e release são etapas distintas. Integrar código não disponibiliza automaticamente uma funcionalidade aos usuários.
