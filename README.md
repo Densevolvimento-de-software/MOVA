@@ -20,3 +20,8 @@ Web e API terão dependências, builds, testes e deploys independentes. A comuni
 A [stack aprovada do backend](docs/planning/backend-v0.1.0/BACKEND_STACK.md) define Java, Spring Boot, Maven, PostgreSQL e Flyway. O repositório ainda contém a estrutura inicial: a API não está executável, e o destino de infraestrutura descrito na documentação não equivale a um ambiente provisionado ou validado.
 
 Merge, deploy e release são etapas distintas. Integrar código não disponibiliza automaticamente uma funcionalidade aos usuários.
+
+## Guias de engenharia
+
+- [Política de desenvolvimento](docs/engineering/development-policy.md): fluxo de trabalho, revisão e entrega.
+- [Estratégia de testes](docs/engineering/testing-strategy.md): níveis de teste e evidências esperadas.
